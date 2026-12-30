@@ -476,10 +476,10 @@ board-configs:
 		trap 'rm -f "$$atf_list" "$$uboot_list"' RETURN; \
 		if [[ "$$variant_lower" = "all" ]]; then \
 			for d in "$$ATF_DIR/configs" "$$ATF_DIR/configs-ubi" "$$ATF_DIR/configs-nonmbm"; do \
-				[[ -d "$$d" ]] && find -L "$$d" -maxdepth 1 -type f -name '*_defconfig' -printf '%f\n'; \
+				[[ -d "$$d" ]] && find -L "$$d" -maxdepth 1 -type f -name '*_defconfig' -printf '%f\n' | sed 's/_defconfig$$//'; \
 			done | sort -u > "$$atf_list"; \
 			for d in "$$UBOOT_DIR/configs" "$$UBOOT_DIR/configs-fit" "$$UBOOT_DIR/configs-ubi" "$$UBOOT_DIR/configs-nonmbm" "$$UBOOT_DIR/configs-openwrt"; do \
-				[[ -d "$$d" ]] && find -L "$$d" -maxdepth 1 -type f -name '*_defconfig' -printf '%f\n'; \
+				[[ -d "$$d" ]] && find -L "$$d" -maxdepth 1 -type f -name '*_defconfig' -printf '%f\n' | sed 's/_defconfig$$//'; \
 			done | sort -u > "$$uboot_list"; \
 		else \
 			[[ -d "$$atf_cfg_dir" ]] && find -L "$$atf_cfg_dir" -maxdepth 1 -type f -name '*_defconfig' -printf '%f\n' | sed 's/_defconfig$$//' | sort -u > "$$atf_list"; \
